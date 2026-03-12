@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Kamera Psikotest</title>
+</head>
+<body>
+
+<h2>Aktifkan Kamera Sebelum Tes</h2>
+<p>Izinkan kamera lalu klik mulai tes</p>
+
+<video id="video" width="400" autoplay></video>
+<br><br>
+
+<button onclick="mulaiTes()">Mulai Tes</button>
+
+<script>
+
+async function startCamera(){
+const stream = await navigator.mediaDevices.getUserMedia({
+video:true,
+audio:false
+});
+
+document.getElementById("video").srcObject = stream;
+}
+
+function mulaiTes(){
+window.location.href="https://docs.google.com/forms/d/e/1FAIpQLSeHNzKaEk-cIe-Gz0BeHdtPb8mNQaKMwo1w9ilkuuuOEYpuBw/viewform";
+}
+
+startCamera();
+
+</script>
+
+</body>
+</html>
